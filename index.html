@@ -4,130 +4,606 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My CSS Portolio | Isaac Miti</title>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Montserrat:wght@400;600&display=swap"
+  <title>Isaac Miti | Digital Account Manager, Designer &amp; Frontend Developer</title>
+  <meta name="description"
+    content="Portfolio of Isaac Miti — Digital Account Manager, Digital Media Manager, Senior Digital Designer, and Frontend Developer based in Lusaka, Zambia.">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Montserrat:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <div class="nav-bar">
+        <a class="nav-brand" href="#about">Isaac Miti</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+          aria-label="Toggle navigation menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+      <div class="nav-menu" id="nav-menu">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#volunteering">Volunteering</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
   <main>
     <!-- ***********************  ABOUT / PROFILE  *********************** -->
-    <header class="about">
+    <header id="about" class="about">
       <div class="content-wrap">
         <h1>Isaac Miti</h1>
-        <h2>Digital Designer + Front-end Developer</h2>
+        <h2>Digital Media Manager | Senior Digital Designer | Frontend Developer</h2>
+        <p class="location-tag">Lusaka, Zambia &middot; Digital Account Manager at SimplyBlack Media</p>
 
-        <p>I am a digital designer, front end developer, aspiring mobile developer currently learning Android. I
-          contribute to open source
-          projects in my spare time. I play Fortnite on a regular basis. My GitHub username is <em>ikayz</em>. I have
-          been learning mobile development in Android using Kotlin. I practice my Android and Kotlin skills everytime I
-          get the chance.</p>
-        <p>Consistency is key when it comes to getting good at something</p>
+        <p class="hero-bio">I help brands grow through data-driven digital strategy, paid media campaigns, and clean
+          frontend engineering. Blending creative design with hands-on web and Android development, I also contribute to
+          open-source initiatives like <em>Code is Science</em>.</p>
+
+        <div class="hero-actions">
+          <a class="hero-btn hero-btn-primary" href="#projects">View Projects</a>
+          <a class="hero-btn hero-btn-secondary" href="#contact">Let's Connect</a>
+        </div>
       </div>
     </header>
 
+    <!-- *************************  SKILLS  ****************************** -->
+    <section id="skills" class="skills">
+      <div class="content-wrap">
+        <h2>Core Skills</h2>
+        <p class="section-intro">Blending performance-driven digital marketing with hands-on design and software
+          engineering.</p>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Digital Marketing &amp; Paid Media</h3>
+            <ul class="skill-tags">
+              <li>Digital Marketing</li>
+              <li>Digital Strategy</li>
+              <li>Digital Media Planning</li>
+              <li>Programmatic Media Buying</li>
+              <li>Google Ads</li>
+              <li>Meta Ads Manager</li>
+              <li>LinkedIn Campaign Manager</li>
+              <li>Paid Social Advertising</li>
+              <li>App Advertising</li>
+              <li>SEO &amp; SEM</li>
+              <li>Campaign Management</li>
+              <li>Audience Targeting</li>
+              <li>Content Marketing</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Frontend &amp; Software Development</h3>
+            <ul class="skill-tags">
+              <li>Front-End Development</li>
+              <li>JavaScript</li>
+              <li>React.js</li>
+              <li>HTML5 &amp; CSS3</li>
+              <li>Bootstrap</li>
+              <li>Back-End Web Development</li>
+              <li>Full-Stack Development</li>
+              <li>PHP</li>
+              <li>Python</li>
+              <li>Java</li>
+              <li>C#</li>
+              <li>WordPress</li>
+              <li>SQL / MySQL / MariaDB</li>
+              <li>Web Services &amp; APIs</li>
+              <li>Git &amp; Version Control</li>
+              <li>Mobile Applications</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Design &amp; UI/UX</h3>
+            <ul class="skill-tags">
+              <li>UI/UX Design</li>
+              <li>Web Design</li>
+              <li>Visual &amp; Graphic Design</li>
+              <li>Adobe XD</li>
+              <li>Adobe Photoshop</li>
+              <li>Adobe Illustrator</li>
+              <li>Design Theory</li>
+              <li>Content Planning</li>
+              <li>Social Media</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Analytics &amp; Leadership</h3>
+            <ul class="skill-tags">
+              <li>Data Analysis &amp; Interpretation</li>
+              <li>Looker Studio</li>
+              <li>Google Analytics</li>
+              <li>Google Tag Manager</li>
+              <li>Google Search Console</li>
+              <li>Reporting &amp; Insights</li>
+              <li>Program Management</li>
+              <li>Strategic Thinking</li>
+              <li>Problem Solving</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ********************  PROJECTS / PORTFOLIO  ********************* -->
-    <section class="projects">
+    <section id="projects" class="projects">
       <div class="content-wrap divider">
         <h2>Featured Projects</h2>
-        <p>View selected projects below. More information can be found at <a href="http://ikayz.github.io">ikayz</a></p>
+        <p class="projects-intro">View selected open-source projects below. More of my code and contributions can be
+          found on <a class="inline-link" href="https://github.com/ikayz" target="_blank"
+            rel="noopener noreferrer">GitHub (@ikayz)</a>.</p>
 
         <!-- Project Items -->
         <section class="project-item">
           <img src="images/code-is-science.png" alt="Code is Science logo">
-          <h3>Code is Science</h3>
-          <p>Code is Science is journal policy tracker, that checks if scientific code has policies implemented and is
-            reproducible. About Scientific code needs to be open source and peer reviewed</p>
-          <a href="#" target="_blank">View project on GitHub</a>
+          <h3>Code is Science — Journal Policy Tracker</h3>
+          <p>Code is Science is a journal policy tracker that checks whether scientific code has open-source policies
+            implemented and is reproducible and peer-reviewed. Built and maintained the frontend with React, React
+            Bootstrap, and JavaScript, including work completed during Google Summer of Code under the Open
+            Bioinformatics Foundation.</p>
+          <a href="https://github.com/codeisscience/journal-policy-tracker-frontend" target="_blank"
+            rel="noopener noreferrer">View project on GitHub</a>
         </section>
 
         <section class="project-item">
           <img src="images/public-lab.png" alt="Public Lab logo">
-          <h3>Public Lab - Open Source Contributor</h3>
-          <p>Public Lab is a community and a non-profit, democratizing science to address environmental issues that
-            affect people. Public Lab was formed in the wake of the BP oil disaster. Learn more about our roots and 10th
-            anniversary.
-          </p>
-          <a href="#" target="_blank">View project on GitHub</a>
+          <h3>Public Lab — Open Source Contributor</h3>
+          <p>Public Lab is a community and non-profit democratizing science to address environmental issues that affect
+            people, originally formed in the wake of the BP oil disaster. Contributed to open-source web tools
+            supporting collaborative environmental research.</p>
+          <a href="https://github.com/publiclab" target="_blank" rel="noopener noreferrer">View organization on
+            GitHub</a>
         </section>
-        <!-- End of Project block. -->
+        <!-- End of Open Source Project block. -->
+
+        <div class="academic-projects">
+          <h3 class="subsection-heading">Academic &amp; Degree Projects</h3>
+          <p class="subsection-intro">Selected software engineering projects built during my BSc Software Development
+            program at BYU-Pathway Worldwide.</p>
+
+          <div class="academic-grid">
+            <article class="academic-card academic-card-featured">
+              <div class="academic-card-header">
+                <h4>BudgetNest — Native Android Finance App</h4>
+                <span class="project-course">Mobile &amp; Cloud</span>
+              </div>
+              <p>An offline-first personal finance Android app built for Zambian Kwacha (ZMW) tracking. Combines exact
+                integer-based financial math, Room SQLite persistence, Firebase Authentication, and real-time Cloud
+                Firestore sync with owner-only security rules.</p>
+              <ul class="tech-pills">
+                <li>Kotlin</li>
+                <li>Jetpack Compose</li>
+                <li>Material 3</li>
+                <li>Room SQLite</li>
+                <li>Firebase Firestore &amp; Auth</li>
+              </ul>
+              <div class="card-links">
+                <a href="https://github.com/ikayz/cse310module-2" target="_blank" rel="noopener noreferrer">View on
+                  GitHub</a>
+                <a class="btn-secondary" href="https://youtu.be/g1Kn68QY0kg" target="_blank"
+                  rel="noopener noreferrer">Watch Demo</a>
+              </div>
+            </article>
+
+            <article class="academic-card">
+              <div class="academic-card-header">
+                <h4>Pomodoro Focus Pro</h4>
+                <span class="project-course">Chrome Extension</span>
+              </div>
+              <p>A zero-dependency Manifest V3 Chrome extension featuring a live toolbar countdown badge, customizable
+                focus cycles, task tracking, 7-day &amp; 30-day Canvas analytics charts, CSV/JSON export, and Web Audio
+                API ambient focus sounds.</p>
+              <ul class="tech-pills">
+                <li>JavaScript</li>
+                <li>Manifest V3</li>
+                <li>Canvas API</li>
+                <li>Web Audio API</li>
+              </ul>
+              <div class="card-links">
+                <a href="https://github.com/ikayz/pomodoro-focus" target="_blank" rel="noopener noreferrer">View on
+                  GitHub</a>
+              </div>
+            </article>
+
+            <article class="academic-card">
+              <div class="academic-card-header">
+                <h4>NutriPlan — Meal &amp; Recipe Planner</h4>
+                <span class="project-course">Full-Stack Web</span>
+              </div>
+              <p>A full-stack meal planner and recipe search web app integrating the Spoonacular and USDA Nutrition
+                APIs, backed by an Express and MongoDB API with JWT authentication and a responsive card-based UI.</p>
+              <ul class="tech-pills">
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>MongoDB</li>
+                <li>JWT Auth</li>
+                <li>REST APIs</li>
+              </ul>
+              <div class="card-links">
+                <a href="https://github.com/ikayz/nutriplan" target="_blank" rel="noopener noreferrer">View on
+                  GitHub</a>
+              </div>
+            </article>
+
+            <article class="academic-card">
+              <div class="academic-card-header">
+                <h4>Connect Four — Blazor Web App</h4>
+                <span class="project-course">.NET / Blazor</span>
+              </div>
+              <p>An interactive Connect Four web app built with .NET Blazor, extended with a win-streak scoreboard,
+                live board &amp; piece color customizer with accessible theme presets, move history, and full keyboard
+                navigation.</p>
+              <ul class="tech-pills">
+                <li>C#</li>
+                <li>.NET Blazor</li>
+                <li>CSS Animations</li>
+                <li>Accessibility</li>
+              </ul>
+              <div class="card-links">
+                <a href="https://github.com/ikayz/connectfour" target="_blank" rel="noopener noreferrer">View on
+                  GitHub</a>
+              </div>
+            </article>
+
+            <article class="academic-card">
+              <div class="academic-card-header">
+                <h4>Service Network Portal</h4>
+                <span class="project-course">Backend Web</span>
+              </div>
+              <p>A server-rendered web application for managing partner organizations, community service projects,
+                categories, and volunteer signups—featuring PostgreSQL transactions and hardened session security.</p>
+              <ul class="tech-pills">
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>EJS</li>
+                <li>PostgreSQL</li>
+              </ul>
+              <div class="card-links">
+                <a href="https://github.com/ikayz/cse340" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ***********************  WORK EXPERIENCE  *********************** -->
-    <section class="work-experience">
+    <section id="experience" class="work-experience">
       <div class="content-wrap item-details divider">
         <h2>Work Experience</h2>
+
         <!-- Work Items -->
         <section class="job-item">
           <div class="job-details">
-            <h3>Digital Designer</h3>
-            <p>Black Dot</p>
-            <p>June, 2019 - Present</p>
+            <h3>Digital Account Manager</h3>
+            <p>SimplyBlack Media &middot; Contract</p>
+            <p>Aug 2025 – Present</p>
+            <p class="job-location">Lusaka, Zambia (On-site)</p>
           </div>
           <div class="job-summary">
-            <p>Responsible for all digital related work including social media management, chatbots, web design and
-              development, app design and development, designs, content strategy, digital marketing...</p>
+            <p>Serve as the first point of contact for clients, translating business objectives into performance-driven
+              digital strategies and managing the full campaign lifecycle from strategic planning and budgeting to
+              placements, real-time optimization, reporting, compliance, and close-out.</p>
+            <ul>
+              <li>Deliver hands-on execution across Google Ads, Meta Ads, LinkedIn Ads, SEO, SEM, email marketing,
+                mobile app ads, and lead generation campaigns.</li>
+              <li>Provide data-driven recommendations grounded in analytics to align brand and performance goals.</li>
+            </ul>
           </div>
         </section>
 
         <section class="job-item">
           <div class="job-details">
-            <h3>Junior Developer</h3>
-            <p>Pynch Technology</p>
-            <p>December, 2018 - June, 2019</p>
+            <h3>Frontend Developer</h3>
+            <p>Code is Science &middot; Apprenticeship</p>
+            <p>Dec 2018 – Present</p>
+            <p class="job-location">United Kingdom (Remote)</p>
           </div>
           <div class="job-summary">
-            <p>Responsible for maintaining, feature enhancement, fixes, updates, and running of client websites</p>
+            <p>Contribute to the frontend development and ongoing maintenance of the Code is Science Journal Policy
+              Tracker using JavaScript and React.js.</p>
           </div>
         </section>
+
+        <section class="job-item">
+          <div class="job-details">
+            <h3>Digital Media Manager</h3>
+            <p>Ogilvy Africa Zambia &middot; Contract</p>
+            <p>Oct 2024 – Aug 2025</p>
+            <p class="job-location">Lusaka, Zambia (Hybrid)</p>
+          </div>
+          <div class="job-summary">
+            <p>Managed and optimized multi-platform campaigns for App Installs, App Engagement, Page Growth, Lead
+              Generation, and Traffic Acquisition, combining paid media, social media management, SEO, and web
+              development.</p>
+            <ul>
+              <li>Designed and executed high-performing campaigns across Google Ads, Meta Ads, and X (Twitter) Ads.</li>
+              <li>Created tailored media plans and budgets, optimizing KPIs and ROI through in-depth performance
+                reporting.</li>
+              <li>Collaborated with cross-functional teams to align paid media with broader marketing strategies.</li>
+            </ul>
+          </div>
+        </section>
+
+        <div id="more-experience" class="more-experience" hidden>
+          <section class="job-item">
+            <div class="job-details">
+              <h3>Senior Digital Designer</h3>
+              <p>Black Dot Media &middot; Contract</p>
+              <p>Jun 2022 – Sep 2024</p>
+              <p class="job-location">Lusaka, Zambia (On-site)</p>
+            </div>
+            <div class="job-summary">
+              <p>Collaborated with copywriters, art directors, and designers to craft engaging digital content and
+                visual assets using Adobe Photoshop, Illustrator, and XD aligned with client branding and marketing
+                strategies. Leveraged digital strategy, SEO, and programmatic media to drive measurable performance.</p>
+            </div>
+          </section>
+
+          <section class="job-item">
+            <div class="job-details">
+              <h3>Digital Designer</h3>
+              <p>Black Dot Media &middot; Contract</p>
+              <p>Jun 2019 – Jun 2022</p>
+              <p class="job-location">Lusaka, Zambia</p>
+            </div>
+            <div class="job-summary">
+              <p>Worked alongside creative teams to produce visual and graphic design, web design and development, and
+                SEO-optimized digital content. Tracked and measured campaign performance using Sprout Social and
+                analytics reporting tools.</p>
+            </div>
+          </section>
+
+          <section class="job-item">
+            <div class="job-details">
+              <h3>Frontend Developer</h3>
+              <p>Google Summer of Code &middot; Seasonal</p>
+              <p>Jun 2021 – Aug 2021</p>
+              <p class="job-location">Open Bioinformatics Foundation</p>
+            </div>
+            <div class="job-summary">
+              <p>Designed and built the frontend of the Journal Policy Tracker for Code is Science using React, React
+                Bootstrap, and JavaScript in close collaboration with the backend student contributor, transitioning
+                into a frontend maintainer role.</p>
+            </div>
+          </section>
+
+          <section class="job-item">
+            <div class="job-details">
+              <h3>Junior Developer (Web)</h3>
+              <p>Pynch Technology &middot; Contract</p>
+              <p>Dec 2018 – Jun 2019</p>
+              <p class="job-location">Lusaka, Zambia (Hybrid)</p>
+            </div>
+            <div class="job-summary">
+              <p>Maintained and enhanced the Orca Deco website—shipping new features, optimizing media, and managing
+                inventory accuracy. Executed SEO strategies that achieved first-page Google search placement and
+                improved overall site performance and user experience.</p>
+            </div>
+          </section>
+
+          <section class="job-item">
+            <div class="job-details">
+              <h3>Web Developer</h3>
+              <p>Sumat Technology Zambia</p>
+              <p>Mar 2018 – Dec 2018</p>
+              <p class="job-location">Lusaka, Zambia</p>
+            </div>
+            <div class="job-summary">
+              <p>Developed web applications and software solutions using JavaScript and PHP, honing skills in web
+                development and database management while contributing to projects impacting the Zambian delivery
+                landscape.</p>
+            </div>
+          </section>
+
+          <section class="job-item">
+            <div class="job-details">
+              <h3>Perishable Packer</h3>
+              <p>Pick n Pay Zambia &middot; Part-time</p>
+              <p>Nov 2016 – Aug 2017</p>
+              <p class="job-location">Lusaka, Zambia (On-site)</p>
+            </div>
+            <div class="job-summary">
+              <p>Supported perishable department operations through FIFO stock management, quality and expiration
+                auditing, hygiene and temperature compliance, inventory replenishment recommendations, and merchandising
+                in a fast-paced retail environment.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="experience-actions">
+          <button type="button" id="toggle-experience" class="toggle-btn" aria-expanded="false"
+            aria-controls="more-experience">Show more</button>
+        </div>
         <!-- End of Job block. -->
       </div>
     </section>
 
-    <!-- ******************  EDUCATION & CERTIFICATIONS ****************** -->
-    <section class="education item-details">
+    <!-- ******************  EDUCATION  ********************************** -->
+    <section id="education" class="education item-details">
       <div class="content-wrap">
         <h2>Education</h2>
 
         <!-- Education Items -->
         <section>
-          <h3>University of Greenwich</h3>
-          <p>BSc (Hons) Computing</p>
-          <p>Honours Degree - 2021</p>
+          <h3>BYU-Pathway Worldwide</h3>
+          <p>Bachelor of Science, Software Development — Software Engineering and Application Development</p>
+          <p>Jan 2025 – Aug 2027 (In Progress)</p>
+        </section>
+
+        <section>
+          <h3>ZCAS University (University of Greenwich)</h3>
+          <p>Bachelor of Science — BSc (Hons) Computing</p>
+          <p>Jan 2020 – Jul 2021</p>
         </section>
 
         <section>
           <h3>Cyber Academy</h3>
-          <p>Higher Diploma in Management of Information Systems</p>
-          <p>Higher Diploma - 2016</p>
+          <p>Diploma &amp; Higher Diploma in Management Information Systems</p>
+          <p>2014 – 2016</p>
         </section>
 
         <section>
-          <h3>Cyber Academy</h3>
-          <p>Diploma in Management of Information Systems</p>
-          <p>Diploma - 2014</p>
+          <h3>Kays Technologies Training Institute</h3>
+          <p>Management Information Systems, General</p>
+          <p>2012</p>
         </section>
         <!-- End of School block. -->
       </div>
     </section>
 
+    <!-- ******************  LICENSES & CERTIFICATIONS  ****************** -->
+    <section id="certifications" class="certifications">
+      <div class="content-wrap">
+        <h2>Licenses &amp; Certifications</h2>
+
+        <ul class="cert-grid">
+          <li class="cert-card">
+            <h3>Go Full-Stack With Node.js, Express, and MongoDB</h3>
+            <p class="cert-meta">OpenClassrooms &middot; May 2023</p>
+            <p class="cert-id">Credential ID: 8480226617</p>
+          </li>
+          <li class="cert-card">
+            <h3>Write JavaScript for the Web</h3>
+            <p class="cert-meta">OpenClassrooms &middot; May 2023</p>
+            <p class="cert-id">Credential ID: #9862224976</p>
+          </li>
+          <li class="cert-card">
+            <h3>Android Development</h3>
+            <p class="cert-meta">Pluralsight &middot; Mar 2023</p>
+          </li>
+          <li class="cert-card">
+            <h3>JavaScript Essential Training</h3>
+            <p class="cert-meta">LinkedIn &middot; Jan 2022</p>
+          </li>
+          <li class="cert-card">
+            <h3>Succeeding in Web Development: Full Stack and Front End</h3>
+            <p class="cert-meta">LinkedIn &middot; Dec 2021</p>
+          </li>
+          <li class="cert-card">
+            <h3>HTML &amp; CSS Essential Training</h3>
+            <p class="cert-meta">LinkedIn &middot; Dec 2021</p>
+          </li>
+        </ul>
+
+        <ul id="more-certifications" class="cert-grid more-certifications" hidden>
+          <li class="cert-card">
+            <h3>Marketing on Facebook</h3>
+            <p class="cert-meta">LinkedIn &middot; Dec 2021</p>
+          </li>
+          <li class="cert-card">
+            <h3>Programming Foundations: Databases</h3>
+            <p class="cert-meta">LinkedIn &middot; Dec 2021</p>
+          </li>
+          <li class="cert-card">
+            <h3>Programming Foundations: Fundamentals</h3>
+            <p class="cert-meta">LinkedIn &middot; May 2021</p>
+          </li>
+          <li class="cert-card">
+            <h3>Learning Java</h3>
+            <p class="cert-meta">LinkedIn &middot; May 2021</p>
+          </li>
+          <li class="cert-card">
+            <h3>Graphic Design Careers &amp; Fundamentals</h3>
+            <p class="cert-meta">LinkedIn &middot; Mar – May 2021</p>
+          </li>
+          <li class="cert-card">
+            <h3>Build Web Apps with ReactJS</h3>
+            <p class="cert-meta">OpenClassrooms &middot; Nov 2018</p>
+            <p class="cert-id">Credential ID: #3015118332</p>
+          </li>
+          <li class="cert-card">
+            <h3>Learn to Code with JavaScript</h3>
+            <p class="cert-meta">OpenClassrooms &middot; Nov 2018</p>
+            <p class="cert-id">Credential ID: #9309230863</p>
+          </li>
+          <li class="cert-card">
+            <h3>Build Your First Web Pages with HTML and CSS</h3>
+            <p class="cert-meta">OpenClassrooms &middot; Nov 2018</p>
+            <p class="cert-id">Credential ID: #9508308182</p>
+          </li>
+        </ul>
+
+        <div class="section-actions">
+          <button type="button" id="toggle-certifications" class="toggle-btn" aria-expanded="false"
+            aria-controls="more-certifications">Show more</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ******************  VOLUNTEERING  ******************************* -->
+    <section id="volunteering" class="volunteering">
+      <div class="content-wrap item-details divider">
+        <h2>Volunteering</h2>
+
+        <section class="job-item">
+          <div class="job-details">
+            <h3>Frontend Developer</h3>
+            <p>Code is Science</p>
+            <p>Dec 2017 – Present</p>
+          </div>
+          <div class="job-summary">
+            <p>Contribute to the Journal Policy Tracker frontend codebase—working on designs, coding, framework
+              integrations, and annual open-source events.</p>
+          </div>
+        </section>
+
+        <section class="job-item">
+          <div class="job-details">
+            <h3>User Support</h3>
+            <p>YouVersion</p>
+            <p>Aug 2018 – Sep 2022</p>
+          </div>
+          <div class="job-summary">
+            <p>Served as the first point of contact for Bible App users seeking help with technical issues, information
+              requests, and general support.</p>
+          </div>
+        </section>
+
+        <section class="job-item">
+          <div class="job-details">
+            <h3>Data Entry Clerk</h3>
+            <p>National Empowerment Forum</p>
+            <p>Jul 2016 – Aug 2016</p>
+          </div>
+          <div class="job-summary">
+            <p>Responsible for accurately transferring paper-based records and data into electronic form.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
     <!-- *****************  CONTACT INFO / SOCIAL MEDIA  ***************** -->
-    <footer>
+    <footer id="contact">
       <div class="content-wrap">
         <h2>Let's Keep in Touch!</h2>
 
         <!-- Social media and contact links -->
         <ul class="contact-list">
-          <li><a href="mailto:ikayz@live.com">ikayz@live.com</a></li>
-          <li><a href="http://ikayz.github.io" target="_blank">ikayz.github.io</a></li>
-          <li><a href="https://twitter.com/ikayz360" target="_blank">Twitter</a></li>
-          <li><a href="https://www.linkedin.com/in/isaac-miti/" target="_blank">LinkedIn</a></li>
+          <li><a href="https://ikayz.github.io/" target="_blank" rel="noopener noreferrer">ikayz.github.io</a></li>
+          <li><a href="https://github.com/ikayz" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/isaac-miti/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </li>
+          <li><a href="https://twitter.com/ikayz360" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
         </ul>
       </div>
     </footer>
   </main>
+
+  <script src="js/main.js"></script>
 </body>
 
 </html>
