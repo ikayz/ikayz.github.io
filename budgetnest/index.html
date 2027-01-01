@@ -3,71 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BudgetNest — Simple, Offline-First Personal Budgeting for Android</title>
+  <title>BudgetNest — Know where your money goes, without the noise.</title>
   <meta
     name="description"
-    content="Track your daily income and expenses effortlessly with BudgetNest. Free, ad-free, offline-first Android budgeting with optional cloud sync, Dark Mode, and multi-currency support."
+    content="A fast, private expense tracker for Android built for everyday clarity. Works offline, no accounts required, zero ads, and supports ZMW, USD, ZAR, EUR, and GBP."
   />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ikayz.github.io/budgetnest/" />
-  <meta property="og:title" content="BudgetNest — Simple Personal Budgeting for Android" />
+  <meta property="og:title" content="BudgetNest — Know where your money goes, without the noise." />
   <meta
     property="og:description"
-    content="Clean, ad-free personal finance tracking for Android. Works offline, supports Guest Mode or cloud sync, Dark Mode, and ZMW, USD, ZAR, EUR & GBP."
+    content="A fast, private Android expense tracker. Works offline, no accounts required, zero ads, with optional cloud sync, Dark Mode, and multi-currency support."
   />
   <meta property="og:image" content="https://ikayz.github.io/budgetnest/assets/og-banner.png" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="BudgetNest — Simple Personal Budgeting for Android" />
+  <meta name="twitter:title" content="BudgetNest — Personal Budgeting for Android" />
   <meta
     name="twitter:description"
-    content="Clean, ad-free personal finance tracking for Android. Offline-first with optional cloud sync, Guest Mode, Dark Mode, and multi-currency support."
+    content="A fast, private Android expense tracker. Works offline, Guest Mode or cloud sync, Dark Mode, and ZMW, USD, ZAR, EUR & GBP."
   />
   <meta name="twitter:image" content="https://ikayz.github.io/budgetnest/assets/og-banner.png" />
 
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="apple-touch-icon" href="assets/icon.png" />
 
+  <!-- Editorial Typography Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
     :root {
-      --bg: #f6fbf4;
-      --surface: #ffffff;
-      --surface-soft: #eaf3e8;
-      --surface-elevated: #ffffff;
-      --text: #181d18;
-      --text-muted: #4b564d;
-      --border: #d5e2d4;
-      --primary: #1b6b3a;
-      --primary-hover: #14542d;
-      --primary-container: #d8f5df;
-      --on-primary-container: #073319;
-      --income: #1b873f;
-      --shadow-sm: 0 2px 10px rgba(24, 29, 24, 0.05);
-      --shadow-lg: 0 24px 60px rgba(17, 56, 31, 0.14);
-      --nav-bg: rgba(246, 251, 244, 0.86);
-      --phone-bezel: #151a16;
-    }
-
-    [data-theme="dark"] {
-      --bg: #101510;
-      --surface: #171e18;
-      --surface-soft: #1f2921;
-      --surface-elevated: #1c241d;
-      --text: #e3e8e0;
-      --text-muted: #a6b2a6;
-      --border: #2c382e;
-      --primary: #7cd498;
-      --primary-hover: #96e0ad;
-      --primary-container: #0f4725;
-      --on-primary-container: #bff5ce;
-      --income: #6ce090;
-      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
-      --shadow-lg: 0 28px 68px rgba(0, 0, 0, 0.55);
-      --nav-bg: rgba(16, 21, 16, 0.86);
-      --phone-bezel: #090c09;
+      --bg: #faf9f5;
+      --surface: #f2f1ec;
+      --surface-card: #ffffff;
+      --ink: #141815;
+      --ink-muted: #555c56;
+      --ink-subtle: #78807a;
+      --border: #e4e2da;
+      --border-strong: #d3d0c5;
+      --emerald: #14532d;
+      --emerald-hover: #0f3f22;
+      --emerald-tint: #e3f1e7;
+      --emerald-ink: #0d3d20;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     * {
@@ -81,12 +68,12 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      text-rendering: optimizeLegibility;
     }
 
     a {
@@ -96,404 +83,480 @@
 
     .container {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
-    /* Navbar */
-    .navbar {
+    /* Header */
+    .header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: var(--nav-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      z-index: 40;
+      background: rgba(250, 249, 245, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 16px;
+      height: 74px;
+      gap: 20px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       letter-spacing: -0.02em;
+      color: var(--ink);
     }
 
     .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      box-shadow: var(--shadow-sm);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: block;
     }
 
-    .nav-links {
+    .nav {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 0.95rem;
-      color: var(--text-muted);
+      gap: 32px;
+      font-size: 0.92rem;
       font-weight: 500;
+      color: var(--ink-muted);
     }
 
-    .nav-links a:hover {
-      color: var(--text);
+    .nav a {
+      transition: color 0.15s ease;
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .nav a:hover {
+      color: var(--ink);
     }
 
-    .icon-btn {
+    .nav-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
+      padding: 10px 18px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .icon-btn:hover {
-      background: var(--surface-soft);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 11px 20px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primary {
-      background: var(--primary);
+      background: var(--emerald);
       color: #ffffff;
-      box-shadow: 0 6px 18px rgba(27, 107, 58, 0.22);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
-    [data-theme="dark"] .btn-primary {
-      color: #042913;
+    .nav-cta:hover {
+      background: var(--emerald-hover);
     }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-soft);
-    }
-
-    .btn-lg {
-      padding: 14px 24px;
-      font-size: 1rem;
-      border-radius: 14px;
+    .nav-cta:active {
+      transform: translateY(1px);
     }
 
     /* Hero */
     .hero {
-      padding: 64px 0 80px;
-      position: relative;
-      overflow: hidden;
+      padding: 72px 0 88px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 56px;
       align-items: center;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--income);
-    }
-
     .hero h1 {
-      font-size: clamp(2.25rem, 4.4vw, 3.45rem);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      font-weight: 800;
-      margin-bottom: 18px;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2.65rem, 5vw, 4.1rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 22px;
     }
 
-    .hero p.lead {
+    .hero-lead {
       font-size: 1.12rem;
-      color: var(--text-muted);
-      max-width: 540px;
-      margin-bottom: 30px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      max-width: 460px;
+      margin-bottom: 34px;
     }
 
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .trust-item {
+    .play-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 13px;
+      background: #141815;
+      color: #ffffff;
+      padding: 12px 22px 12px 18px;
+      border-radius: 12px;
+      border: 1px solid #2b312c;
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 8px 24px rgba(20, 24, 21, 0.14);
     }
 
-    .trust-item svg {
-      color: var(--primary);
-      flex-shrink: 0;
+    .play-badge:hover {
+      background: #1f2621;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(20, 24, 21, 0.18);
     }
 
-    /* Phone Mockup */
-    .phone-stage {
+    .play-badge-text {
       display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: left;
+    }
+
+    .play-badge-eyebrow {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .play-badge-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-meta {
+      margin-top: 18px;
+      font-size: 0.87rem;
+      color: var(--ink-subtle);
+      letter-spacing: -0.005em;
+    }
+
+    /* Dual Overlapping Device Showcase */
+    .devices {
+      position: relative;
+      display: flex;
+      align-items: center;
       justify-content: center;
-      position: relative;
+      min-height: 520px;
     }
 
-    .phone-glow {
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(27, 107, 58, 0.24) 0%, rgba(27, 107, 58, 0) 70%);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-
-    .phone-frame {
-      position: relative;
-      width: 290px;
-      padding: 11px;
-      border-radius: 38px;
-      background: var(--phone-bezel);
-      box-shadow: var(--shadow-lg);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .phone-frame img {
+    .device {
       display: block;
-      width: 100%;
       height: auto;
-      border-radius: 28px;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
-    /* Sections */
-    section.section {
-      padding: 72px 0;
+    .device-front {
+      position: relative;
+      z-index: 2;
+      width: 248px;
+      transform: translateX(-46px);
+      filter: drop-shadow(0 28px 44px rgba(20, 24, 21, 0.2));
     }
 
-    .section-header {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 48px;
+    .device-back {
+      position: absolute;
+      z-index: 1;
+      width: 228px;
+      transform: translate(92px, 16px) rotate(6deg);
+      filter: drop-shadow(0 22px 36px rgba(20, 24, 21, 0.24));
     }
 
-    .section-eyebrow {
-      font-size: 0.82rem;
-      font-weight: 700;
+    /* Bento Overview Section */
+    .section {
+      padding: 40px 0 72px;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .span-7 {
+      grid-column: span 7;
+    }
+
+    .span-5 {
+      grid-column: span 5;
+    }
+
+    .bento-kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--primary);
+      color: var(--emerald);
       margin-bottom: 10px;
     }
 
-    .section-header h2 {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-      letter-spacing: -0.025em;
+    .bento-card h2 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 1.65rem;
       line-height: 1.18;
-      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: var(--ink);
     }
 
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 1.02rem;
+    .bento-card p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      max-width: 48ch;
     }
 
-    /* Features Grid */
-    .features-grid {
+    /* Offline / Guest Mode Split Card */
+    .bento-split {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-
-    .feature-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      display: inline-flex;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
     }
 
-    .card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 8px;
-      letter-spacing: -0.01em;
-    }
-
-    .card p {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-    }
-
-    /* Roadmap Preview */
-    .roadmap-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      margin-top: 28px;
-    }
-
-    .roadmap-item {
+    .bento-phone-crop {
       display: flex;
-      gap: 14px;
-      padding: 18px;
-      border-radius: 16px;
-      background: var(--surface-soft);
-      align-items: flex-start;
+      justify-content: center;
+      margin-bottom: -48px;
     }
 
-    .roadmap-badge {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      white-space: nowrap;
-      margin-top: 2px;
+    .bento-phone-crop img {
+      width: 175px;
+      height: auto;
+      filter: drop-shadow(0 16px 26px rgba(20, 24, 21, 0.16));
     }
 
-    .roadmap-item h4 {
-      font-size: 0.98rem;
+    /* Interactive Currency Preview */
+    .currency-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+      margin-bottom: 20px;
+    }
+
+    .currency-chip {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .currency-chip:hover {
+      border-color: var(--emerald);
+      color: var(--ink);
+    }
+
+    .currency-chip.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .currency-preview {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .currency-preview-label {
+      font-size: 0.78rem;
+      color: var(--ink-subtle);
       margin-bottom: 4px;
     }
 
-    .roadmap-item p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+    .currency-preview-amount {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--emerald-ink);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* CTA Banner */
-    .cta-banner {
-      background: linear-gradient(135deg, #1b6b3a 0%, #104926 100%);
-      color: #ffffff;
-      border-radius: 26px;
-      padding: 48px 36px;
-      text-align: center;
-      box-shadow: var(--shadow-lg);
+    .currency-preview-sub {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--ink-subtle);
     }
 
-    .cta-banner h2 {
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
+    /* Detail List inside Bento */
+    .detail-list {
+      list-style: none;
+      margin-top: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .detail-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-list li:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .detail-list svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Roadmap Strip */
+    .roadmap-strip {
+      margin-top: 20px;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .roadmap-strip h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .roadmap-strip p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .roadmap-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .roadmap-tag {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    /* FAQ */
+    .faq-section {
+      padding: 24px 0 80px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.42fr 0.58fr;
+      gap: 48px;
+      align-items: start;
+      border-top: 1px solid var(--border);
+      padding-top: 56px;
+    }
+
+    .faq-intro h2 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 2rem;
+      line-height: 1.15;
       letter-spacing: -0.02em;
       margin-bottom: 12px;
     }
 
-    .cta-banner p {
-      color: rgba(255, 255, 255, 0.86);
-      max-width: 540px;
-      margin: 0 auto 28px;
-      font-size: 1.02rem;
+    .faq-intro p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
     }
 
-    .btn-white {
-      background: #ffffff;
-      color: #0e4021;
-      font-weight: 700;
+    .faq-list {
+      border-top: 1px solid var(--border);
     }
 
-    .btn-white:hover {
-      background: #ebf7ee;
+    details.faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--ink-subtle);
+      transition: transform 0.15s ease;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+      color: var(--emerald);
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
     }
 
     /* Footer */
-    footer {
+    .footer {
       border-top: 1px solid var(--border);
-      padding: 36px 0 48px;
-      margin-top: 40px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      padding: 40px 0 56px;
+      font-size: 0.88rem;
+      color: var(--ink-subtle);
     }
 
     .footer-inner {
@@ -501,100 +564,123 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-left img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 24px;
     }
 
     .footer-links a:hover {
-      color: var(--text);
+      color: var(--ink);
       text-decoration: underline;
     }
 
     /* Responsive */
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .hero-grid {
         grid-template-columns: 1fr;
+        gap: 56px;
         text-align: center;
-        gap: 44px;
       }
 
-      .hero p.lead {
+      .hero-lead {
         margin-left: auto;
         margin-right: auto;
       }
 
-      .hero-cta,
-      .trust-row {
-        justify-content: center;
+      .devices {
+        min-height: 460px;
       }
 
-      .features-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .span-7,
+      .span-5 {
+        grid-column: span 12;
       }
 
-      .roadmap-grid {
+      .faq-grid {
         grid-template-columns: 1fr;
+        gap: 28px;
       }
     }
 
     @media (max-width: 640px) {
-      .nav-links {
+      .container {
+        padding: 0 20px;
+      }
+
+      .nav {
         display: none;
       }
 
       .hero {
-        padding: 40px 0 56px;
+        padding: 44px 0 60px;
       }
 
-      .features-grid {
+      .devices {
+        min-height: 400px;
+      }
+
+      .device-front {
+        width: 206px;
+        transform: translateX(-34px);
+      }
+
+      .device-back {
+        width: 190px;
+        transform: translate(68px, 14px) rotate(6deg);
+      }
+
+      .bento-card {
+        padding: 24px;
+      }
+
+      .bento-split {
         grid-template-columns: 1fr;
       }
 
-      .roadmap-panel,
-      .cta-banner {
-        padding: 28px 20px;
+      .bento-phone-crop {
+        margin-bottom: -36px;
       }
     }
   </style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
+  <header class="header">
+    <div class="container header-inner">
       <a href="#" class="brand">
-        <img src="assets/icon.png" alt="BudgetNest app icon" />
+        <img src="assets/icon.png" alt="BudgetNest logo" />
         <span>BudgetNest</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#features">Features</a>
-        <a href="#roadmap">What's Next</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
         <a href="https://budgetnest-ikayz-2026.web.app/privacy.html" target="_blank" rel="noopener">Privacy</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
-      <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
-          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <a
-          class="btn btn-primary"
-          href="https://play.google.com/store/apps/details?id=dev.ikayz.budgetnest"
-          target="_blank"
-          rel="noopener"
-        >
-          Get the App
-        </a>
-      </div>
+      <a
+        class="nav-cta"
+        href="https://play.google.com/store/apps/details?id=dev.ikayz.budgetnest"
+        target="_blank"
+        rel="noopener"
+      >
+        Download for Android
+      </a>
     </div>
   </header>
 
@@ -603,265 +689,239 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="pill">
-            <span class="pill-dot"></span>
-            v2.2.0 Live on Google Play &bull; Free &amp; Ad-Free
-          </div>
-          <h1>Personal budgeting, without the clutter.</h1>
-          <p class="lead">
-            BudgetNest is a fast, native Android app for tracking your daily income and expenses.
-            Works completely offline, lets you start in Guest Mode with zero signup, or syncs in
-            real time when you create an account.
+          <h1>Know where your money goes, without the noise.</h1>
+          <p class="hero-lead">
+            A fast, private expense tracker built for everyday clarity. No accounts required, no
+            ads, and no clutter.
           </p>
 
-          <div class="hero-cta">
-            <a
-              class="btn btn-primary btn-lg"
-              href="https://play.google.com/store/apps/details?id=dev.ikayz.budgetnest"
-              target="_blank"
-              rel="noopener"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.96 1.96 0 0 1-.61-1.425V3.239c0-.55.225-1.055.609-1.425zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
-              </svg>
-              Get it on Google Play
-            </a>
-            <a class="btn btn-secondary btn-lg" href="#features">Explore Features</a>
-          </div>
-
-          <div class="trust-row">
-            <span class="trust-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Zero ads or trackers
-            </span>
-            <span class="trust-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Works offline
-            </span>
-            <span class="trust-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              ZMW, USD, ZAR, EUR &amp; GBP
-            </span>
-          </div>
-        </div>
-
-        <div class="phone-stage">
-          <div class="phone-glow" aria-hidden="true"></div>
-          <div class="phone-frame">
-            <img
-              src="assets/screenshot-dashboard.png"
-              alt="BudgetNest Android Dashboard showing available balance, total income, total expenses, and recent transactions"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Features -->
-    <section id="features" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">Built for Everyday Money Tracking</div>
-          <h2>Everything you need. Nothing in your way.</h2>
-          <p>
-            Designed natively in Kotlin &amp; Jetpack Compose with Material 3 so recording an expense
-            takes seconds, whether you have signal or not.
-          </p>
-        </div>
-
-        <div class="features-grid">
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
-              </svg>
-            </div>
-            <h3>Offline-First &amp; Cloud Sync</h3>
-            <p>
-              Transactions save locally on your device instantly and sync automatically to Cloud
-              Firestore whenever you're signed in and online.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-            </div>
-            <h3>Guest Mode or Account</h3>
-            <p>
-              Try BudgetNest right away with Guest Mode (data stays strictly on your phone), or
-              sign in anytime to back up and sync across devices.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
-                <path d="M12 18V6"></path>
-              </svg>
-            </div>
-            <h3>Multi-Currency Display</h3>
-            <p>
-              Switch cleanly between ZMW, USD, ZAR, EUR, and GBP in Settings with automatic locale
-              detection and exact integer-based financial math.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="5"></circle>
-                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
-              </svg>
-            </div>
-            <h3>System, Light &amp; Dark Themes</h3>
-            <p>
-              Follow your phone's theme automatically or pick Light or Dark mode in Settings, with
-              color-balanced Forest Emerald accents for income and expenses.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </div>
-            <h3>Instant Search &amp; Details</h3>
-            <p>
-              Filter by Income or Expenses, search by title, category, or note, inspect full details
-              in a bottom sheet, and undo accidental deletes with one tap.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <h3>Privacy &amp; Full Data Control</h3>
-            <p>
-              Your transactions are private to your account under strict owner-only database rules,
-              and you can permanently delete your account and cloud data right inside Settings.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Roadmap -->
-    <section id="roadmap" class="section">
-      <div class="container">
-        <div class="roadmap-panel">
-          <div class="section-eyebrow">Actively Maintained</div>
-          <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.02em; margin-bottom: 8px;">
-            Coming next in v2.3.0
-          </h2>
-          <p style="color: var(--text-muted); max-width: 640px;">
-            BudgetNest is built and improved continuously based on real user feedback. Here is what
-            we're building for the next Play Store release:
-          </p>
-
-          <div class="roadmap-grid">
-            <div class="roadmap-item">
-              <span class="roadmap-badge">Next</span>
-              <div>
-                <h4>Monthly Period Switcher</h4>
-                <p>View your balance, income, and expenses for This Month, Last Month, or All Time.</p>
-              </div>
-            </div>
-            <div class="roadmap-item">
-              <span class="roadmap-badge">Next</span>
-              <div>
-                <h4>Spending Insights &amp; Charts</h4>
-                <p>Visual category breakdown so you can see at a glance where your money goes.</p>
-              </div>
-            </div>
-            <div class="roadmap-item">
-              <span class="roadmap-badge">Next</span>
-              <div>
-                <h4>Monthly Category Budgets</h4>
-                <p>Set monthly spending limits per category with color-coded progress bars.</p>
-              </div>
-            </div>
-            <div class="roadmap-item">
-              <span class="roadmap-badge">Next</span>
-              <div>
-                <h4>Date-Grouped History</h4>
-                <p>Cleaner transaction lists organized under Today, Yesterday, and monthly headers.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="section" style="padding-top: 16px;">
-      <div class="container">
-        <div class="cta-banner">
-          <h2>Start tracking your budget today</h2>
-          <p>
-            Free to download on Android, no ads, and you can start right away without even creating
-            an account.
-          </p>
           <a
-            class="btn btn-white btn-lg"
+            class="play-badge"
             href="https://play.google.com/store/apps/details?id=dev.ikayz.budgetnest"
             target="_blank"
             rel="noopener"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M3.609 1.814L13.792 12 3.61 22.186a1.96 1.96 0 0 1-.61-1.425V3.239c0-.55.225-1.055.609-1.425zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M3.609 1.814L13.792 12 3.61 22.186a1.96 1.96 0 0 1-.61-1.425V3.239c0-.55.225-1.055.609-1.425z"/>
+              <path fill="#34A853" d="M16.8 8.99L5.864 2.658 14.498 11.292z"/>
+              <path fill="#FBBC05" d="M17.698 10.141l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12z"/>
+              <path fill="#EA4335" d="M14.498 12.707l2.302 2.302-10.937 6.333z"/>
             </svg>
-            Download BudgetNest on Google Play
+            <span class="play-badge-text">
+              <span class="play-badge-eyebrow">Get it on</span>
+              <span class="play-badge-title">Google Play</span>
+            </span>
           </a>
+
+          <p class="hero-meta">
+            Free &middot; No ads &middot; Works offline &middot; ZMW, USD, ZAR, EUR, GBP
+          </p>
+        </div>
+
+        <div class="devices" aria-label="BudgetNest Android app screenshots in Light and Dark mode">
+          <img
+            class="device device-front"
+            src="assets/phone-light-zmw.png"
+            alt="BudgetNest Light Mode Dashboard showing ZMW 2,049.00 available balance and recent transactions"
+          />
+          <img
+            class="device device-back"
+            src="assets/phone-dark-zmw.png"
+            alt="BudgetNest Dark Mode Dashboard in Forest Emerald theme"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Overview -->
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="bento">
+          <!-- Offline + Guest Mode -->
+          <article class="bento-card span-7">
+            <div class="bento-split">
+              <div>
+                <div class="bento-kicker">Offline-first</div>
+                <h2>Works offline, syncs when you're ready</h2>
+                <p>
+                  Start tracking immediately in Guest Mode — your data stays strictly on your phone.
+                  Create an account anytime if you want real-time cloud backup across devices.
+                </p>
+              </div>
+              <div class="bento-phone-crop">
+                <img
+                  src="assets/phone-auth.png"
+                  alt="BudgetNest Sign In screen with Continue without an account Guest Mode option"
+                />
+              </div>
+            </div>
+          </article>
+
+          <!-- Interactive Multi-Currency -->
+          <article class="bento-card span-5">
+            <div>
+              <div class="bento-kicker">Multi-currency</div>
+              <h2>Your currency, exact to the cent</h2>
+              <p>
+                Pick your preferred display currency in Settings. Built with integer minor-unit
+                math so totals never drift.
+              </p>
+
+              <div class="currency-chips" role="group" aria-label="Preview display currency">
+                <button type="button" class="currency-chip active" data-code="ZMW" data-name="Zambian Kwacha">ZMW</button>
+                <button type="button" class="currency-chip" data-code="USD" data-name="US Dollar">USD</button>
+                <button type="button" class="currency-chip" data-code="ZAR" data-name="South African Rand">ZAR</button>
+                <button type="button" class="currency-chip" data-code="EUR" data-name="Euro">EUR</button>
+                <button type="button" class="currency-chip" data-code="GBP" data-name="British Pound">GBP</button>
+              </div>
+            </div>
+
+            <div class="currency-preview">
+              <div class="currency-preview-label">Available Balance</div>
+              <div id="currencyPreviewAmount" class="currency-preview-amount">ZMW 2,049.00</div>
+              <div id="currencyPreviewSub" class="currency-preview-sub">Zambian Kwacha &middot; Income +ZMW 2,100.00</div>
+            </div>
+          </article>
+
+          <!-- Calm Design -->
+          <article class="bento-card span-5">
+            <div>
+              <div class="bento-kicker">Native Android</div>
+              <h2>Built for speed and dark mode</h2>
+              <p>
+                Written natively in Kotlin and Jetpack Compose with Material 3. Switch between
+                System, Light, and Dark mode anytime in Settings.
+              </p>
+            </div>
+            <ul class="detail-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Tap any transaction to inspect full notes in a clean detail sheet.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Filter by Income or Expenses, search instantly, and undo deletes with one tap.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Privacy & Ownership -->
+          <article class="bento-card span-7">
+            <div>
+              <div class="bento-kicker">Private by design</div>
+              <h2>Your numbers stay yours</h2>
+              <p>
+                BudgetNest has no ads, no third-party ad SDKs, and no selling of financial habits.
+                Cloud-synced records are locked to your account under strict owner-only rules, and
+                you can permanently delete your account and cloud history directly inside Settings.
+              </p>
+            </div>
+            <ul class="detail-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Permanent in-app account deletion with password confirmation.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Clear, standalone <a href="https://budgetnest-ikayz-2026.web.app/privacy.html" target="_blank" rel="noopener" style="text-decoration: underline; color: var(--ink);">Privacy Policy</a>.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Compact Upcoming Roadmap Strip -->
+        <div class="roadmap-strip">
+          <div>
+            <h3>Actively updated &mdash; coming in v2.3.0</h3>
+            <p>Shaped by real user feedback on Google Play.</p>
+          </div>
+          <div class="roadmap-tags">
+            <span class="roadmap-tag">Monthly period switcher</span>
+            <span class="roadmap-tag">Spending charts</span>
+            <span class="roadmap-tag">Category budgets</span>
+            <span class="roadmap-tag">Date-grouped history</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-section">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <h2>Common questions</h2>
+          <p>
+            Straight answers about how BudgetNest stores your data and works day to day.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is BudgetNest really free with no ads?</summary>
+            <p>
+              Yes. BudgetNest is completely free on Google Play with zero banner ads, zero
+              pop-ups, and no paywall blocking basic income or expense tracking.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need to create an account to use it?</summary>
+            <p>
+              No. Tap "Continue without an account" to use Guest Mode right away. Everything stays
+              locally on your phone. If you ever want cloud backup across devices, you can sign in
+              later from Settings.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it work without an internet connection?</summary>
+            <p>
+              Yes. BudgetNest is built offline-first with a local Android Room database, so adding,
+              editing, searching, and viewing your balance works instantly even in airplane mode.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I permanently delete my account and cloud data?</summary>
+            <p>
+              Yes. Open Settings &rarr; Delete account, confirm your password, and BudgetNest
+              permanently removes your Firebase login, profile, and all synced transactions.
+            </p>
+          </details>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="footer">
     <div class="container footer-inner">
-      <div>&copy; 2027 BudgetNest &bull; Built by <a href="https://ikayz.github.io" style="text-decoration: underline;">Isaac Miti (ikayz)</a></div>
+      <div class="footer-left">
+        <img src="assets/icon.png" alt="BudgetNest logo" />
+        <span>Built by <a href="https://ikayz.github.io" style="text-decoration: underline;">Isaac Miti</a> &middot; BudgetNest v2.2.0</span>
+      </div>
       <div class="footer-links">
         <a href="https://play.google.com/store/apps/details?id=dev.ikayz.budgetnest" target="_blank" rel="noopener">Google Play</a>
         <a href="https://budgetnest-ikayz-2026.web.app/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
-        <a href="https://ikayz.github.io">Portfolio</a>
+        <a href="https://ikayz.github.io">ikayz.github.io</a>
       </div>
     </div>
   </footer>
 
   <script>
     (function () {
-      const root = document.documentElement;
-      const toggle = document.getElementById("themeToggle");
-      const sun = document.getElementById("themeIconSun");
-      const moon = document.getElementById("themeIconMoon");
+      const chips = document.querySelectorAll(".currency-chip");
+      const amountEl = document.getElementById("currencyPreviewAmount");
+      const subEl = document.getElementById("currencyPreviewSub");
 
-      const saved = localStorage.getItem("budgetnest-landing-theme");
-      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      let current = saved || (prefersDark ? "dark" : "light");
-
-      function apply(theme) {
-        root.setAttribute("data-theme", theme);
-        sun.style.display = theme === "dark" ? "block" : "none";
-        moon.style.display = theme === "dark" ? "none" : "block";
-      }
-
-      apply(current);
-
-      toggle.addEventListener("click", function () {
-        current = current === "dark" ? "light" : "dark";
-        localStorage.setItem("budgetnest-landing-theme", current);
-        apply(current);
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          chips.forEach(function (c) { c.classList.remove("active"); });
+          chip.classList.add("active");
+          const code = chip.getAttribute("data-code");
+          const name = chip.getAttribute("data-name");
+          amountEl.textContent = code + " 2,049.00";
+          subEl.textContent = name + " \u00B7 Income +" + code + " 2,100.00";
+        });
       });
     })();
   </script>
